@@ -1,0 +1,55 @@
+name: Build RK3399 DTB
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'DIY_RK3399_1920_1080.dts'
+      - '.github/workflows/build-dtb.yml'
+
+jobs:
+  build-dtb:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. 检出你的设备树仓库
+        uses: actions/checkout@v4
+
+      - name: 2. 安装设备树编译器 (dtc) 和 GCC 预处理器
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y device-tree-compiler gcc cpp
+
+      - name: 3. 浅克隆瑞芯微内核头文件 (匹配 Vendor 宏定义)
+        run: |
+          git clone --depth 1 -b develop-4.19 https://github.com rk-kernel || \
+          git clone --depth 1 https://github.com rk-kernel
+
+      - name: 4. 注入设备树并执行预处理与编译
+        run: |
+          DTS_DIR="rk-kernel/arch/arm64/boot/dts/rockchip"
+          INC_DIR="rk-kernel/include"
+          
+          cp DIY_RK3399_1920_1080.dts "$DTS_DIR/"
+          
+          # 使用 GCC 展开 #include 和宏定义
+          cpp -nostdinc \
+            -I "$INC_DIR" \
+            -I "$DTS_DIR" \
+            -undef -D__DTS__ -x assembler-with-cpp \
+            "$DTS_DIR/DIY_RK3399_1920_1080.dts" \
+            -o DIY_RK3399_1920_1080.dts.preprocessed
+          
+          # 使用 dtc 编译生成最终的二进制 .dtb 文件
+          dtc -I dts -O dtb -b 0 \
+            -i "$DTS_DIR" \
+            -o DIY_RK3399_1920_1080.dtb \
+            DIY_RK3399_1920_1080.dts.preprocessed
+          
+          ls -lh DIY_RK3399_1920_1080.dtb
+
+      - name: 5. 上传编译好的 DTB 成品供下载
+        uses: actions/upload-artifact@v4
+        with:
+          name: DIY_RK3399_1920_1080-dtb
+          path: DIY_RK3399_1920_1080.dtb
