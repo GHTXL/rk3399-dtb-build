@@ -18,12 +18,14 @@ jobs:
       - name: 2. 安装设备树编译器 (dtc) 和 GCC 预处理器
         run: |
           sudo apt-get update
-          sudo apt-get install -y device-tree-compiler gcc cpp curl tar
+          sudo apt-get install -y device-tree-compiler gcc cpp
 
       - name: 3. 下载匹配的 RK3399 BSP 内核头文件
         run: |
-          git clone --depth 1 https://github.com -b linux-5.10-gen-rkr3.4 rk-kernel || \
-          git clone --depth 1 https://github.com rk-kernel
+          HOST="https://github.com"
+          git clone --depth 1 "${HOST}/radxa/kernel.git" -b linux-5.10-gen-rkr3.4 rk-kernel || \
+          git clone --depth 1 "${HOST}/radxa/kernel.git" -b stable-4.19-rockpi4 rk-kernel || \
+          git clone --depth 1 "${HOST}/friendlyarm/kernel-rockchip.git" -b nanopi4-v4.19.y rk-kernel
 
       - name: 4. 注入设备树并执行预处理与编译
         run: |
