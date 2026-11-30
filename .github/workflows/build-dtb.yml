@@ -32,8 +32,11 @@ jobs:
           
           cp DIY_RK3399_1920_1080.dts "$DTS_DIR/"
           
-          # 自动注释掉 Linux 4.4 遗留的 rkvdec / rkvdec_mmu 节点引用（5.10 内核已在 dtsi 中内置新解码节点）
+          # 1. 自动注释掉 Linux 4.4 遗留的 rkvdec / rkvdec_mmu 节点引用
           sed -i '/&rkvdec/,/};/s/^/\/\/ /' "$DTS_DIR/DIY_RK3399_1920_1080.dts"
+          
+          # 2. 解决与 5.10 rk3399.dtsi 中 vcc_lan 标签重复的问题
+          sed -i 's/vcc3v3_s3: vcc_lan: SWITCH_REG1/vcc3v3_s3: SWITCH_REG1/' "$DTS_DIR/DIY_RK3399_1920_1080.dts"
           
           cpp -nostdinc \
             -I "$INC_DIR" \
