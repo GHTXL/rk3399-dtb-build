@@ -20,10 +20,24 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y device-tree-compiler gcc cpp
 
-      - name: 3. 浅克隆瑞芯微内核头文件 (匹配 Vendor 宏定义)
+      - name: 3. 极速仅拉取瑞芯微内核头文件 (Sparse Checkout)
         run: |
-          git clone --depth 1 -b develop-4.19 https://github.com rk-kernel || \
-          git clone --depth 1 https://github.com rk-kernel
+          mkdir rk-kernel && cd rk-kernel
+          git init
+          git config core.sparseCheckout true
+          echo "arch/arm64/boot/dts/rockchip/" >> .git/info/sparse-checkout
+          echo "include/dt-bindings/" >> .git/info/sparse-checkout
+          
+          # 依次尝试可用的 RK3399 Vendor 内核源（FriendlyARM / Radxa / Armbian）
+          if git remote add origin https://github.com && git pull --depth 1 origin nanopi4-v4.19.y; then
+            echo "成功从 friendlyarm 拉取 4.19 头文件"
+          elif git remote set-url origin https://github.com && git pull --depth 1 origin stable-4.19-rockpi4; then
+            echo "成功从 radxa 拉取 4.19 头文件"
+          elif git remote set-url origin https://github.com && git pull --depth 1 origin linux-5.10-gen-rkr3.4; then
+            echo "成功从 radxa 拉取 5.10 头文件"
+          else
+            echo "所有内核源拉取失败，请检查日志" && exit 1
+          fi
 
       - name: 4. 注入设备树并执行预处理与编译
         run: |
