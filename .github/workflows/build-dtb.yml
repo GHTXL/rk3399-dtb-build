@@ -18,26 +18,12 @@ jobs:
       - name: 2. 安装设备树编译器 (dtc) 和 GCC 预处理器
         run: |
           sudo apt-get update
-          sudo apt-get install -y device-tree-compiler gcc cpp
+          sudo apt-get install -y device-tree-compiler gcc cpp curl tar
 
-      - name: 3. 极速仅拉取瑞芯微内核头文件 (Sparse Checkout)
+      - name: 3. 下载匹配的 RK3399 BSP 内核头文件
         run: |
-          mkdir rk-kernel && cd rk-kernel
-          git init
-          git config core.sparseCheckout true
-          echo "arch/arm64/boot/dts/rockchip/" >> .git/info/sparse-checkout
-          echo "include/dt-bindings/" >> .git/info/sparse-checkout
-          
-          # 依次尝试可用的 RK3399 Vendor 内核源（FriendlyARM / Radxa / Armbian）
-          if git remote add origin https://github.com && git pull --depth 1 origin nanopi4-v4.19.y; then
-            echo "成功从 friendlyarm 拉取 4.19 头文件"
-          elif git remote set-url origin https://github.com && git pull --depth 1 origin stable-4.19-rockpi4; then
-            echo "成功从 radxa 拉取 4.19 头文件"
-          elif git remote set-url origin https://github.com && git pull --depth 1 origin linux-5.10-gen-rkr3.4; then
-            echo "成功从 radxa 拉取 5.10 头文件"
-          else
-            echo "所有内核源拉取失败，请检查日志" && exit 1
-          fi
+          git clone --depth 1 https://github.com -b linux-5.10-gen-rkr3.4 rk-kernel || \
+          git clone --depth 1 https://github.com rk-kernel
 
       - name: 4. 注入设备树并执行预处理与编译
         run: |
@@ -46,7 +32,6 @@ jobs:
           
           cp DIY_RK3399_1920_1080.dts "$DTS_DIR/"
           
-          # 使用 GCC 展开 #include 和宏定义
           cpp -nostdinc \
             -I "$INC_DIR" \
             -I "$DTS_DIR" \
@@ -54,7 +39,6 @@ jobs:
             "$DTS_DIR/DIY_RK3399_1920_1080.dts" \
             -o DIY_RK3399_1920_1080.dts.preprocessed
           
-          # 使用 dtc 编译生成最终的二进制 .dtb 文件
           dtc -I dts -O dtb -b 0 \
             -i "$DTS_DIR" \
             -o DIY_RK3399_1920_1080.dtb \
