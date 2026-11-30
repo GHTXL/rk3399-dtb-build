@@ -23,16 +23,17 @@ jobs:
       - name: 3. 下载匹配的 RK3399 BSP 内核头文件
         run: |
           HOST="https://github.com"
-          git clone --depth 1 "${HOST}/radxa/kernel.git" -b linux-5.10-gen-rkr3.4 rk-kernel || \
-          git clone --depth 1 "${HOST}/radxa/kernel.git" -b stable-4.19-rockpi4 rk-kernel || \
-          git clone --depth 1 "${HOST}/friendlyarm/kernel-rockchip.git" -b nanopi4-v4.19.y rk-kernel
+          git clone --depth 1 "${HOST}/radxa/kernel.git" -b linux-5.10-gen-rkr3.4 rk-kernel
 
-      - name: 4. 注入设备树并执行预处理与编译
+      - name: 4. 自动适配 5.10 节点并编译生成 DTB
         run: |
           DTS_DIR="rk-kernel/arch/arm64/boot/dts/rockchip"
           INC_DIR="rk-kernel/include"
           
           cp DIY_RK3399_1920_1080.dts "$DTS_DIR/"
+          
+          # 自动注释掉 Linux 4.4 遗留的 rkvdec / rkvdec_mmu 节点引用（5.10 内核已在 dtsi 中内置新解码节点）
+          sed -i '/&rkvdec/,/};/s/^/\/\/ /' "$DTS_DIR/DIY_RK3399_1920_1080.dts"
           
           cpp -nostdinc \
             -I "$INC_DIR" \
