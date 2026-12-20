@@ -1248,10 +1248,7 @@
 	status = "okay";
 };
 
-&mpp_srv {
-	status = "okay";
-};
-
+/* mpp_srv not in develop-4.4 rk3399.dtsi */
 &rkvdec {
 	status = "okay";
 };
