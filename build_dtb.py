@@ -43,7 +43,7 @@ GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "")
 
 def find_dtc():
     """查找 dtc 可执行文件"""
-    result = subprocess.run(["where", "dtc"], capture_output=True, text=True)
+    result = subprocess.run(["where", "dtc"], capture_output=True)
     if result.returncode == 0:
         return result.stdout.strip().split("\n")[0]
     dtc_path = TOOLS_DIR / "dtc.exe"
@@ -70,7 +70,12 @@ def compile_local(dts_file, dtb_file):
 
     # 预处理
     preprocessed = WORK_DIR / f".{dts_file.stem}.pp.dts"
-    cmd = f'cpp -nostdinc -I "{DTS_DIR}" -I "{KERNEL_SRC / 'include'}" -I "{KERNEL_SRC / 'arch/arm64/boot/dts/rockchip'" -undef -x assembler-with-cpp "{dts_file}" > "{preprocessed}" 2>/dev/null'
+    inc1 = str(DTS_DIR)
+    inc2 = str(KERNEL_SRC / "include")
+    inc3 = str(KERNEL_SRC / "arch/arm64/boot/dts/rockchip")
+    cmd = 'cpp -nostdinc -I "{}" -I "{}" -I "{}" -undef -x assembler-with-cpp "{}" > "{}" 2>/dev/null'.format(
+        inc1, inc2, inc3, dts_file, preprocessed
+    )
     subprocess.run(cmd, shell=True)
 
     if not preprocessed.exists():
@@ -79,7 +84,7 @@ def compile_local(dts_file, dtb_file):
 
     # 编译 DTB
     cmd = f'"{dtc}" -I dts -O dtb -o "{dtb_file}" "{preprocessed}"'
-    result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+    result = subprocess.run(cmd, shell=True, capture_output=True)
 
     preprocessed.unlink(missing_ok=True)
 
