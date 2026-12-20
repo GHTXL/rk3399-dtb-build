@@ -9,10 +9,11 @@
 #include "rk3399-opp.dtsi"
 
 / {
+	compatible = "rockchip,rk3399-sapphire", "rockchip,rk3399";
+
 	hdmi_sound: hdmi-sound {
 		status = "okay";
 	};
-	compatible = "rockchip,rk3399-sapphire", "rockchip,rk3399";
 
 	adc_keys: adc-keys {
 		compatible = "adc-keys";
