@@ -1,91 +1,82 @@
-name: Build DTS Multi-Kernel
+name: Build DTB Multi-Kernel
 
 on:
   push:
-    branches: [ main, master ]
-  workflow_dispatch:
+    branches: [ main ]
 
 jobs:
-  build-dtb-4.4:
+  build-4.4:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y device-tree-compiler gcc cpp
       - run: git clone --depth 1 -b develop-4.4 https://github.com/rockchip-linux/kernel.git kernel
       - run: cp DIY_RK3399_1920_1080.dts kernel/arch/arm64/boot/dts/rockchip/
-      - name: Compile DTB 4.4
-        continue-on-error: true
+      - name: Compile
         run: |
           cd kernel/arch/arm64/boot/dts/rockchip
-          cpp -nostdinc -I ../../../../../include -I . -undef -x assembler-with-cpp DIY_RK3399_1920_1080.dts > /tmp/pp44.dts 2>/dev/null
-          dtc -I dts -O dtb -o DIY_RK3399_1920_1080-4.4.dtb /tmp/pp44.dts 2>&1
-          ls -lh DIY_RK3399_1920_1080-4.4.dtb 2>&1
+          cpp -nostdinc -I ../../../../../include -I . -undef -x assembler-with-cpp DIY_RK3399_1920_1080.dts > /tmp/pp.dts 2>/dev/null
+          dtc -I dts -O dtb -o DIY_RK3399_1920_1080-4.4.dtb /tmp/pp.dts
+          ls -lh DIY_RK3399_1920_1080-4.4.dtb
       - uses: actions/upload-artifact@v4
         if: success()
         with:
           name: dtb-4.4
           path: kernel/arch/arm64/boot/dts/rockchip/DIY_RK3399_1920_1080-4.4.dtb
-          if-no-files-found: warn
 
-  build-dtb-4.19:
+  build-4.19:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y device-tree-compiler gcc cpp
       - run: git clone --depth 1 -b develop-4.19 https://github.com/rockchip-linux/kernel.git kernel
       - run: cp DIY_RK3399_1920_1080.dts kernel/arch/arm64/boot/dts/rockchip/
-      - name: Compile DTB 4.19
-        continue-on-error: true
+      - name: Compile
         run: |
           cd kernel/arch/arm64/boot/dts/rockchip
-          cpp -nostdinc -I ../../../../../include -I . -undef -x assembler-with-cpp DIY_RK3399_1920_1080.dts > /tmp/pp419.dts 2>/dev/null
-          dtc -I dts -O dtb -o DIY_RK3399_1920_1080-4.19.dtb /tmp/pp419.dts 2>&1
-          ls -lh DIY_RK3399_1920_1080-4.19.dtb 2>&1
+          cpp -nostdinc -I ../../../../../include -I . -undef -x assembler-with-cpp DIY_RK3399_1920_1080.dts > /tmp/pp.dts 2>/dev/null
+          dtc -I dts -O dtb -o DIY_RK3399_1920_1080-4.19.dtb /tmp/pp.dts
+          ls -lh DIY_RK3399_1920_1080-4.19.dtb
       - uses: actions/upload-artifact@v4
         if: success()
         with:
           name: dtb-4.19
           path: kernel/arch/arm64/boot/dts/rockchip/DIY_RK3399_1920_1080-4.19.dtb
-          if-no-files-found: warn
 
-  build-dtb-5.10:
+  build-5.10:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y device-tree-compiler gcc cpp
       - run: git clone --depth 1 -b develop-5.10 https://github.com/rockchip-linux/kernel.git kernel
       - run: cp DIY_RK3399_1920_1080.dts kernel/arch/arm64/boot/dts/rockchip/
-      - name: Compile DTB 5.10
-        continue-on-error: true
+      - name: Compile
         run: |
           cd kernel/arch/arm64/boot/dts/rockchip
-          cpp -nostdinc -I ../../../../../include -I . -undef -x assembler-with-cpp DIY_RK3399_1920_1080.dts > /tmp/pp510.dts 2>/dev/null
-          dtc -I dts -O dtb -o DIY_RK3399_1920_1080-5.10.dtb /tmp/pp510.dts 2>&1
-          ls -lh DIY_RK3399_1920_1080-5.10.dtb 2>&1
+          cpp -nostdinc -I ../../../../../include -I . -undef -x assembler-with-cpp DIY_RK3399_1920_1080.dts > /tmp/pp.dts 2>/dev/null
+          dtc -I dts -O dtb -o DIY_RK3399_1920_1080-5.10.dtb /tmp/pp.dts
+          ls -lh DIY_RK3399_1920_1080-5.10.dtb
       - uses: actions/upload-artifact@v4
         if: success()
         with:
           name: dtb-5.10
           path: kernel/arch/arm64/boot/dts/rockchip/DIY_RK3399_1920_1080-5.10.dtb
-          if-no-files-found: warn
 
-  build-dtb-6.1:
+  build-6.1:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y device-tree-compiler gcc cpp
       - run: git clone --depth 1 -b develop-6.1 https://github.com/rockchip-linux/kernel.git kernel
       - run: cp DIY_RK3399_1920_1080.dts kernel/arch/arm64/boot/dts/rockchip/
-      - name: Compile DTB 6.1
-        continue-on-error: true
+      - name: Compile
         run: |
           cd kernel/arch/arm64/boot/dts/rockchip
-          cpp -nostdinc -I ../../../../../include -I . -undef -x assembler-with-cpp DIY_RK3399_1920_1080.dts > /tmp/pp61.dts 2>/dev/null
-          dtc -I dts -O dtb -o DIY_RK3399_1920_1080-6.1.dtb /tmp/pp61.dts 2>&1
-          ls -lh DIY_RK3399_1920_1080-6.1.dtb 2>&1
+          cpp -nostdinc -I ../../../../../include -I . -undef -x assembler-with-cpp DIY_RK3399_1920_1080.dts > /tmp/pp.dts 2>/dev/null
+          dtc -I dts -O dtb -o DIY_RK3399_1920_1080-6.1.dtb /tmp/pp.dts
+          ls -lh DIY_RK3399_1920_1080-6.1.dtb
       - uses: actions/upload-artifact@v4
         if: success()
         with:
           name: dtb-6.1
           path: kernel/arch/arm64/boot/dts/rockchip/DIY_RK3399_1920_1080-6.1.dtb
-          if-no-files-found: warn
