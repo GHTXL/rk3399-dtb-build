@@ -4,18 +4,6 @@ on:
   push:
     branches: [ main, master ]
   workflow_dispatch:
-    inputs:
-      kernel_version:
-        description: 'Kernel version to build'
-        required: false
-        default: 'all'
-        type: choice
-        options:
-          - all
-          - 4.4
-          - 4.19
-          - 5.10
-          - 6.1
 
 jobs:
   build-dtb-4.4:
@@ -29,8 +17,7 @@ jobs:
         continue-on-error: true
         run: |
           cd kernel/arch/arm64/boot/dts/rockchip
-          cpp -nostdinc -I ../../../../../include -I . -undef -x assembler-with-cpp \
-            DIY_RK3399_1920_1080.dts > /tmp/pp44.dts 2>/dev/null
+          cpp -nostdinc -I ../../../../../include -I . -undef -x assembler-with-cpp DIY_RK3399_1920_1080.dts > /tmp/pp44.dts 2>/dev/null
           dtc -I dts -O dtb -o DIY_RK3399_1920_1080-4.4.dtb /tmp/pp44.dts 2>&1
           ls -lh DIY_RK3399_1920_1080-4.4.dtb 2>&1
       - uses: actions/upload-artifact@v4
@@ -51,8 +38,7 @@ jobs:
         continue-on-error: true
         run: |
           cd kernel/arch/arm64/boot/dts/rockchip
-          cpp -nostdinc -I ../../../../../include -I . -undef -x assembler-with-cpp \
-            DIY_RK3399_1920_1080.dts > /tmp/pp419.dts 2>/dev/null
+          cpp -nostdinc -I ../../../../../include -I . -undef -x assembler-with-cpp DIY_RK3399_1920_1080.dts > /tmp/pp419.dts 2>/dev/null
           dtc -I dts -O dtb -o DIY_RK3399_1920_1080-4.19.dtb /tmp/pp419.dts 2>&1
           ls -lh DIY_RK3399_1920_1080-4.19.dtb 2>&1
       - uses: actions/upload-artifact@v4
@@ -73,8 +59,7 @@ jobs:
         continue-on-error: true
         run: |
           cd kernel/arch/arm64/boot/dts/rockchip
-          cpp -nostdinc -I ../../../../../include -I . -undef -x assembler-with-cpp \
-            DIY_RK3399_1920_1080.dts > /tmp/pp510.dts 2>/dev/null
+          cpp -nostdinc -I ../../../../../include -I . -undef -x assembler-with-cpp DIY_RK3399_1920_1080.dts > /tmp/pp510.dts 2>/dev/null
           dtc -I dts -O dtb -o DIY_RK3399_1920_1080-5.10.dtb /tmp/pp510.dts 2>&1
           ls -lh DIY_RK3399_1920_1080-5.10.dtb 2>&1
       - uses: actions/upload-artifact@v4
@@ -95,8 +80,7 @@ jobs:
         continue-on-error: true
         run: |
           cd kernel/arch/arm64/boot/dts/rockchip
-          cpp -nostdinc -I ../../../../../include -I . -undef -x assembler-with-cpp \
-            DIY_RK3399_1920_1080.dts > /tmp/pp61.dts 2>/dev/null
+          cpp -nostdinc -I ../../../../../include -I . -undef -x assembler-with-cpp DIY_RK3399_1920_1080.dts > /tmp/pp61.dts 2>/dev/null
           dtc -I dts -O dtb -o DIY_RK3399_1920_1080-6.1.dtb /tmp/pp61.dts 2>&1
           ls -lh DIY_RK3399_1920_1080-6.1.dtb 2>&1
       - uses: actions/upload-artifact@v4
