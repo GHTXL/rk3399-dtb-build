@@ -9,6 +9,9 @@
 #include "rk3399-opp.dtsi"
 
 / {
+	hdmi_sound: hdmi-sound {
+		status = "okay";
+	};
 	compatible = "rockchip,rk3399-sapphire", "rockchip,rk3399";
 
 	adc_keys: adc-keys {
@@ -735,8 +738,5 @@
 		fusb0_int: fusb0-int {
 			rockchip,pins = <1 RK_PA2 RK_FUNC_GPIO &pcfg_pull_up>;
 		};
-	};
-	hdmi_sound: hdmi-sound {
-		status = "okay";
 	};
 };
