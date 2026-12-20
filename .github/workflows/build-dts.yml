@@ -30,10 +30,9 @@ jobs:
           cd kernel-4.4/arch/arm64/boot/dts/rockchip
 
           echo "=== Preprocessing DTS ==="
-          # Include paths: local dir (for rk3399.dtsi), kernel include (for dt-bindings)
+          # Include paths: kernel root include (for dt-bindings), local dir (for rk3399.dtsi)
           cpp -nostdinc \
-            -I include \
-            -I ../../../../include \
+            -I ../../../../../include \
             -I . \
             -undef -x assembler-with-cpp \
             DIY_RK3399_1920_1080.dts > /tmp/DIY_RK3399_1920_1080_pp.dts 2>/tmp/cpp_err.log
