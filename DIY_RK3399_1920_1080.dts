@@ -1062,10 +1062,7 @@
 	status = "okay";
 };
 
-&hdmi_sound {
-	status = "okay";
-};
-
+/* hdmi_sound not available in develop-4.4, HDMI audio not needed for eDP board */
 &spdif {
 	status = "okay";
 	#sound-dai-cells = <0>;
