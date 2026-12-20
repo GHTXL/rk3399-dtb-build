@@ -12,8 +12,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y device-tree-compiler gcc cpp
       - run: git clone --depth 1 -b develop-4.4 https://github.com/rockchip-linux/kernel.git kernel
       - run: cp DIY_RK3399_1920_1080.dts kernel/arch/arm64/boot/dts/rockchip/
-      - name: Preprocess DTS
-        run: cd kernel/arch/arm64/boot/dts/rockchip && cpp -nostdinc -I ../../../../../include -I . -undef -x assembler-with-cpp DIY_RK3399_1920_1080.dts > /tmp/out.dts 2>/tmp/err.log; echo "cpp exit: $?"; cat /tmp/err.log
-      - name: Compile DTB
-        run: dtc -I dts -O dtb -o kernel/arch/arm64/boot/dts/rockchip/DIY_RK3399_1920_1080-4.4.dtb /tmp/out.dts 2>&1; echo "dtc exit: $?"
-      - run: ls -lh kernel/arch/arm64/boot/dts/rockchip/DIY_RK3399_1920_1080-4.4.dtb 2>&1
+      - run: cd kernel/arch/arm64/boot/dts/rockchip && cpp -nostdinc -I ../../../../../include -I . -undef -x assembler-with-cpp DIY_RK3399_1920_1080.dts > /tmp/out.dts 2>/tmp/err.log
+      - run: cat /tmp/err.log
+      - run: dtc -I dts -O dtb -o kernel/arch/arm64/boot/dts/rockchip/DIY_RK3399_1920_1080-4.4.dtb /tmp/out.dts
+      - run: ls -lh kernel/arch/arm64/boot/dts/rockchip/DIY_RK3399_1920_1080-4.4.dtb
