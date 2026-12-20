@@ -25,30 +25,23 @@ jobs:
         run: |
           cp DIY_RK3399_1920_1080.dts kernel-4.4/arch/arm64/boot/dts/rockchip/
 
-      - name: Check DTS encoding
-        run: |
-          cd kernel-4.4/arch/arm64/boot/dts/rockchip
-          file DIY_RK3399_1920_1080.dts
-          head -5 DIY_RK3399_1920_1080.dts
-          echo "---"
-          # Check for BOM
-          xxd DIY_RK3399_1920_1080.dts | head -3
-
       - name: Compile DTB with dtc
         run: |
           cd kernel-4.4/arch/arm64/boot/dts/rockchip
 
-          echo "=== Check files exist ==="
-          ls -la rk3399.dtsi rk3399-opp.dtsi include/ 2>&1
-
-          echo "=== Preprocessing ==="
-          cpp -nostdinc -I include -I . -undef -x assembler-with-cpp \
+          echo "=== Preprocessing DTS ==="
+          # Include paths: local dir (for rk3399.dtsi), kernel include (for dt-bindings)
+          cpp -nostdinc \
+            -I include \
+            -I ../../../../include \
+            -I . \
+            -undef -x assembler-with-cpp \
             DIY_RK3399_1920_1080.dts > /tmp/DIY_RK3399_1920_1080_pp.dts 2>/tmp/cpp_err.log
           CPP_EXIT=$?
           echo "cpp exit: $CPP_EXIT"
           if [ -s /tmp/cpp_err.log ]; then
-            echo "=== cpp stderr ==="
-            cat /tmp/cpp_err.log
+            echo "=== cpp stderr (first 20 lines) ==="
+            head -20 /tmp/cpp_err.log
           fi
 
           echo "=== Preprocessed size ==="
@@ -68,7 +61,7 @@ jobs:
           cd kernel-4.4/arch/arm64/boot/dts/rockchip
 
           echo "=== DTB model ==="
-          strings DIY_RK3399_1920_1080.dtb | grep "model" || echo "no model found"
+          strings DIY_RK3399_1920_1080.dtb | grep "model" || echo "no model"
 
           echo "=== gc5035 camera ==="
           strings DIY_RK3399_1920_1080.dtb | grep -c "gc5035"
@@ -78,6 +71,12 @@ jobs:
 
           echo "=== GT9110 touch ==="
           strings DIY_RK3399_1920_1080.dtb | grep -c "gt9110"
+
+          echo "=== AK7755 audio ==="
+          strings DIY_RK3399_1920_1080.dtb | grep -c "ak7755"
+
+          echo "=== WiFi ==="
+          strings DIY_RK3399_1920_1080.dtb | grep -c "wireless-wlan"
 
       - name: Upload DTB
         if: success()
