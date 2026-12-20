@@ -1253,18 +1253,7 @@
 	status = "okay";
 };
 
-&rkvdec_mmu {
-	status = "okay";
-};
-
-&vdpu {
-	status = "okay";
-};
-
-&vepu {
-	status = "okay";
-};
-
+/* rkvdec_mmu, vdpu, vepu not in develop-4.4 rk3399.dtsi */
 &vpu_mmu {
 	status = "okay";
 };
