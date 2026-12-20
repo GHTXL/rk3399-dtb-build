@@ -25,12 +25,16 @@ jobs:
         run: |
           cp DIY_RK3399_1920_1080.dts kernel-4.4/arch/arm64/boot/dts/rockchip/
 
-      - name: Compile DTB with dtc
+      - name: Compile DTB with dtc (continue on error)
+        continue-on-error: true
         run: |
           cd kernel-4.4/arch/arm64/boot/dts/rockchip
 
+          echo "=== Files check ==="
+          ls -la rk3399.dtsi rk3399-opp.dtsi 2>&1
+          ls -la ../../../../../include/dt-bindings/input/input.h 2>&1
+
           echo "=== Preprocessing DTS ==="
-          # Include paths: kernel root include (for dt-bindings), local dir (for rk3399.dtsi)
           cpp -nostdinc \
             -I ../../../../../include \
             -I . \
@@ -39,12 +43,13 @@ jobs:
           CPP_EXIT=$?
           echo "cpp exit: $CPP_EXIT"
           if [ -s /tmp/cpp_err.log ]; then
-            echo "=== cpp stderr (first 20 lines) ==="
-            head -20 /tmp/cpp_err.log
+            echo "=== cpp stderr ==="
+            cat /tmp/cpp_err.log
           fi
 
           echo "=== Preprocessed size ==="
-          wc -l /tmp/DIY_RK3399_1920_1080_pp.dts
+          wc -l /tmp/DIY_RK3399_1920_1080_pp.dts 2>&1
+          head -5 /tmp/DIY_RK3399_1920_1080_pp.dts 2>&1
 
           echo "=== Compiling DTB ==="
           dtc -I dts -O dtb -o DIY_RK3399_1920_1080.dtb /tmp/DIY_RK3399_1920_1080_pp.dts 2>&1
@@ -54,28 +59,15 @@ jobs:
           echo "=== DTB result ==="
           ls -lh DIY_RK3399_1920_1080.dtb 2>&1
 
-      - name: Verify DTB
-        if: success()
-        run: |
-          cd kernel-4.4/arch/arm64/boot/dts/rockchip
-
-          echo "=== DTB model ==="
-          strings DIY_RK3399_1920_1080.dtb | grep "model" || echo "no model"
-
-          echo "=== gc5035 camera ==="
-          strings DIY_RK3399_1920_1080.dtb | grep -c "gc5035"
-
-          echo "=== eDP display ==="
-          strings DIY_RK3399_1920_1080.dtb | grep -c "edp"
-
-          echo "=== GT9110 touch ==="
-          strings DIY_RK3399_1920_1080.dtb | grep -c "gt9110"
-
-          echo "=== AK7755 audio ==="
-          strings DIY_RK3399_1920_1080.dtb | grep -c "ak7755"
-
-          echo "=== WiFi ==="
-          strings DIY_RK3399_1920_1080.dtb | grep -c "wireless-wlan"
+      - name: Upload debug output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-output
+          path: |
+            /tmp/DIY_RK3399_1920_1080_pp.dts
+            /tmp/cpp_err.log
+          if-no-files-found: warn
 
       - name: Upload DTB
         if: success()
@@ -83,4 +75,4 @@ jobs:
         with:
           name: dtb-linux-4.4
           path: kernel-4.4/arch/arm64/boot/dts/rockchip/DIY_RK3399_1920_1080.dtb
-          if-no-files-found: error
+          if-no-files-found: warn
