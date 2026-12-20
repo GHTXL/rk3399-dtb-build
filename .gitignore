@@ -1,0 +1,14 @@
+# Large binary files (download separately or use GitHub Releases)
+*.img
+*.bin
+*.img.7z
+*.img.gz
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# OS
+.DS_Store
+Thumbs.db
