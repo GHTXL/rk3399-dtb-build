@@ -259,6 +259,11 @@
 	status = "okay";
 };
 
+
+	hdmi_sound: hdmi-sound {
+		status = "okay";
+	};
+
 &hdmi_sound {
 	status = "okay";
 };

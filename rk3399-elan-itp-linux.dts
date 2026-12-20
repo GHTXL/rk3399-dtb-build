@@ -80,9 +80,6 @@
 	};
 
 
-	hdmi_sound: hdmi-sound {
-		status = "okay";
-	};
 
 	key-pwr {
 		compatible = "gpio-keys";
