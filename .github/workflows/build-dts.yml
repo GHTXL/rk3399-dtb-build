@@ -25,46 +25,62 @@ jobs:
         run: |
           cp DIY_RK3399_1920_1080.dts kernel-4.4/arch/arm64/boot/dts/rockchip/
 
+      - name: Check DTS encoding
+        run: |
+          cd kernel-4.4/arch/arm64/boot/dts/rockchip
+          file DIY_RK3399_1920_1080.dts
+          head -5 DIY_RK3399_1920_1080.dts
+          echo "---"
+          # Check for BOM
+          xxd DIY_RK3399_1920_1080.dts | head -3
+
       - name: Compile DTB with dtc
         run: |
           cd kernel-4.4/arch/arm64/boot/dts/rockchip
 
-          echo "=== Files in directory ==="
-          ls -la DIY_RK3399_1920_1080.dts rk3399.dtsi rk3399-opp.dtsi 2>&1
+          echo "=== Check files exist ==="
+          ls -la rk3399.dtsi rk3399-opp.dtsi include/ 2>&1
 
-          echo "=== Preprocessing DTS ==="
-          # Use host cpp for preprocessing
+          echo "=== Preprocessing ==="
           cpp -nostdinc -I include -I . -undef -x assembler-with-cpp \
-            DIY_RK3399_1920_1080.dts > /tmp/DIY_RK3399_1920_1080_pp.dts 2>&1
-          echo "cpp exit code: $?"
+            DIY_RK3399_1920_1080.dts > /tmp/DIY_RK3399_1920_1080_pp.dts 2>/tmp/cpp_err.log
+          CPP_EXIT=$?
+          echo "cpp exit: $CPP_EXIT"
+          if [ -s /tmp/cpp_err.log ]; then
+            echo "=== cpp stderr ==="
+            cat /tmp/cpp_err.log
+          fi
 
           echo "=== Preprocessed size ==="
           wc -l /tmp/DIY_RK3399_1920_1080_pp.dts
 
           echo "=== Compiling DTB ==="
           dtc -I dts -O dtb -o DIY_RK3399_1920_1080.dtb /tmp/DIY_RK3399_1920_1080_pp.dts 2>&1
-          echo "dtc exit code: $?"
+          DTC_EXIT=$?
+          echo "dtc exit: $DTC_EXIT"
 
           echo "=== DTB result ==="
           ls -lh DIY_RK3399_1920_1080.dtb 2>&1
 
       - name: Verify DTB
+        if: success()
         run: |
           cd kernel-4.4/arch/arm64/boot/dts/rockchip
 
           echo "=== DTB model ==="
-          fdtdump DIY_RK3399_1920_1080.dtb 2>/dev/null | grep "model" || echo "fdtdump not available, trying strings"
+          strings DIY_RK3399_1920_1080.dtb | grep "model" || echo "no model found"
 
-          echo "=== gc5035 camera nodes ==="
-          strings DIY_RK3399_1920_1080.dtb | grep -c "gc5035" || echo "0"
+          echo "=== gc5035 camera ==="
+          strings DIY_RK3399_1920_1080.dtb | grep -c "gc5035"
 
           echo "=== eDP display ==="
-          strings DIY_RK3399_1920_1080.dtb | grep -c "edp" || echo "0"
+          strings DIY_RK3399_1920_1080.dtb | grep -c "edp"
 
           echo "=== GT9110 touch ==="
-          strings DIY_RK3399_1920_1080.dtb | grep -c "gt9110" || echo "0"
+          strings DIY_RK3399_1920_1080.dtb | grep -c "gt9110"
 
       - name: Upload DTB
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: dtb-linux-4.4
