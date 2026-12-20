@@ -12,41 +12,57 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install toolchain
+      - name: Install dtc and toolchain
         run: |
           sudo apt-get update
-          sudo apt-get install -y gcc-aarch64-linux-gnu bison flex libssl-dev bc \
-            device-tree-compiler u-boot-tools
+          sudo apt-get install -y device-tree-compiler gcc-aarch64-linux-gnu
 
-      - name: Clone kernel source (4.4 branch for Linux DTS)
+      - name: Clone kernel source (4.4 branch for DTS includes)
         run: |
           git clone --depth 1 -b develop-4.4 https://github.com/rockchip-linux/kernel.git kernel-4.4
 
-      - name: Copy user DTS (Linux 4.4)
+      - name: Copy user DTS
         run: |
-          cp DIY_RK3399_1920_1080.dts kernel-4.4/arch/arm64/boot/dts/rockchip/DIY_RK3399_1920_1080.dts
-          cd kernel-4.4
-          echo 'dtb-$(CONFIG_ARCH_ROCKCHIP) += DIY_RK3399_1920_1080.dtb' >> arch/arm64/boot/dts/rockchip/Makefile
+          cp DIY_RK3399_1920_1080.dts kernel-4.4/arch/arm64/boot/dts/rockchip/
 
-      - name: Build DTB (Linux 4.4)
+      - name: Compile DTB with dtc
         run: |
-          cd kernel-4.4
-          make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- rockchip_defconfig
-          make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- DIY_RK3399_1920_1080.dtb 2>&1
-          ls -lh arch/arm64/boot/dts/rockchip/DIY_RK3399_1920_1080.dtb
+          cd kernel-4.4/arch/arm64/boot/dts/rockchip
+
+          # Preprocess DTS (resolve #include)
+          cpp -nostdinc -I include -I . -undef -x assembler-with-cpp \
+            DIY_RK3399_1920_1080.dts > /tmp/DIY_RK3399_1920_1080_preprocessed.dts
+
+          echo "=== Preprocessed DTS size ==="
+          wc -l /tmp/DIY_RK3399_1920_1080_preprocessed.dts
+
+          echo "=== Compile DTB ==="
+          dtc -I dts -O dtb -o DIY_RK3399_1920_1080.dtb /tmp/DIY_RK3399_1920_1080_preprocessed.dts
+
+          echo "=== DTB built ==="
+          ls -lh DIY_RK3399_1920_1080.dtb
 
       - name: Verify DTB
         run: |
-          cd kernel-4.4
-          # Verify DTB is valid
-          fdtdump arch/arm64/boot/dts/rockchip/DIY_RK3399_1920_1080.dtb | head -20
-          # Check for key nodes
-          echo "=== gc5035 nodes ==="
-          fdtdump arch/arm64/boot/dts/rockchip/DIY_RK3399_1920_1080.dtb | grep -c "gc5035"
-          echo "=== eDP nodes ==="
-          fdtdump arch/arm64/boot/dts/rockchip/DIY_RK3399_1920_1080.dtb | grep -c "edp"
+          cd kernel-4.4/arch/arm64/boot/dts/rockchip
+
+          echo "=== DTB model ==="
+          fdtdump DIY_RK3399_1920_1080.dtb | grep "model"
+
+          echo "=== gc5035 camera nodes ==="
+          fdtdump DIY_RK3399_1920_1080.dtb | grep -c "gc5035"
+
+          echo "=== eDP display nodes ==="
+          fdtdump DIY_RK3399_1920_1080.dtb | grep -c "edp"
+
           echo "=== GT9110 touch nodes ==="
-          fdtdump arch/arm64/boot/dts/rockchip/DIY_RK3399_1920_1080.dtb | grep -c "gt9110"
+          fdtdump DIY_RK3399_1920_1080.dtb | grep -c "gt9110"
+
+          echo "=== AK7755 audio nodes ==="
+          fdtdump DIY_RK3399_1920_1080.dtb | grep -c "ak7755"
+
+          echo "=== WiFi nodes ==="
+          fdtdump DIY_RK3399_1920_1080.dtb | grep -c "wireless-wlan"
 
       - name: Upload DTB
         uses: actions/upload-artifact@v4
