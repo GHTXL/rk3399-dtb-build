@@ -14,10 +14,8 @@ jobs:
       - run: git clone --depth 1 -b develop-4.4 https://github.com/rockchip-linux/kernel.git kernel
       - run: cp DIY_RK3399_1920_1080.dts kernel/arch/arm64/boot/dts/rockchip/
       - run: cpp -nostdinc -I kernel/include -I kernel/arch/arm64/boot/dts/rockchip -undef -x assembler-with-cpp kernel/arch/arm64/boot/dts/rockchip/DIY_RK3399_1920_1080.dts > /tmp/out.dts
-      - run: |
-          set +e
-          DTC_OUTPUT=$(dtc -I dts -O dtb -o /tmp/out.dtb /tmp/out.dts 2>&1)
-          echo "::notice title=DTC Error::$DTC_OUTPUT"
+      - run: dtc -I dts -O dtb -o /tmp/out.dtb /tmp/out.dts 2>&1
+        continue-on-error: true
       - uses: actions/upload-artifact@v4
         if: success()
         with:
