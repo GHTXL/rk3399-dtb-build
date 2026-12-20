@@ -14,20 +14,12 @@ jobs:
       - run: git clone --depth 1 -b develop-4.4 https://github.com/rockchip-linux/kernel.git kernel
       - run: cp DIY_RK3399_1920_1080.dts kernel/arch/arm64/boot/dts/rockchip/
       - run: cpp -nostdinc -I kernel/include -I kernel/arch/arm64/boot/dts/rockchip -undef -x assembler-with-cpp kernel/arch/arm64/boot/dts/rockchip/DIY_RK3399_1920_1080.dts > /tmp/out.dts
-      - run: dtc -I dts -O dtb -o /tmp/out.dtb /tmp/out.dts 2>/tmp/dtc_err.txt
-        continue-on-error: true
-      - run: cp /tmp/dtc_err.txt dtc_error.txt
-      - run: cp /tmp/out.dts out_preprocessed.dts
-      - uses: actions/upload-artifact@v4
-        with:
-          name: dtc-error
-          path: dtc_error.txt
-          if-no-files-found: warn
-      - uses: actions/upload-artifact@v4
-        with:
-          name: preprocessed-dts
-          path: out_preprocessed.dts
-          if-no-files-found: warn
+      - run: |
+          DTC_OUTPUT=$(dtc -I dts -O dtb -o /tmp/out.dtb /tmp/out.dts 2>&1)
+          DTC_EXIT=$?
+          echo "DTC exit code: $DTC_EXIT"
+          echo "DTC output: $DTC_OUTPUT"
+          echo "::notice title=DTC Error::$DTC_OUTPUT"
       - uses: actions/upload-artifact@v4
         if: success()
         with:
