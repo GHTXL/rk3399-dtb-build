@@ -1,4 +1,4 @@
-/*  SPDX-License-Identifier: (GPL-2.0+ OR MIT) */
+/* */
 /*
  * Copyright (c) 2016 Fuzhou Rockchip Electronics Co., Ltd
  */
@@ -83,7 +83,7 @@
 			enable-method = "psci";
 			capacity-dmips-mhz = <485>;
 			clocks = <&cru ARMCLKL>;
-			#cooling-cells = <2>; /* min followed by max */
+			#cooling-cells = <2>; /* */
 			dynamic-power-coefficient = <100>;
 			cpu-idle-states = <&CPU_SLEEP &CLUSTER_SLEEP>;
 		};
@@ -95,7 +95,7 @@
 			enable-method = "psci";
 			capacity-dmips-mhz = <485>;
 			clocks = <&cru ARMCLKL>;
-			#cooling-cells = <2>; /* min followed by max */
+			#cooling-cells = <2>; /* */
 			dynamic-power-coefficient = <100>;
 			cpu-idle-states = <&CPU_SLEEP &CLUSTER_SLEEP>;
 		};
@@ -107,7 +107,7 @@
 			enable-method = "psci";
 			capacity-dmips-mhz = <485>;
 			clocks = <&cru ARMCLKL>;
-			#cooling-cells = <2>; /* min followed by max */
+			#cooling-cells = <2>; /* */
 			dynamic-power-coefficient = <100>;
 			cpu-idle-states = <&CPU_SLEEP &CLUSTER_SLEEP>;
 		};
@@ -119,7 +119,7 @@
 			enable-method = "psci";
 			capacity-dmips-mhz = <485>;
 			clocks = <&cru ARMCLKL>;
-			#cooling-cells = <2>; /* min followed by max */
+			#cooling-cells = <2>; /* */
 			dynamic-power-coefficient = <100>;
 			cpu-idle-states = <&CPU_SLEEP &CLUSTER_SLEEP>;
 		};
@@ -131,7 +131,7 @@
 			enable-method = "psci";
 			capacity-dmips-mhz = <1024>;
 			clocks = <&cru ARMCLKB>;
-			#cooling-cells = <2>; /* min followed by max */
+			#cooling-cells = <2>; /* */
 			dynamic-power-coefficient = <436>;
 			cpu-idle-states = <&CPU_SLEEP &CLUSTER_SLEEP>;
 		};
@@ -143,7 +143,7 @@
 			enable-method = "psci";
 			capacity-dmips-mhz = <1024>;
 			clocks = <&cru ARMCLKB>;
-			#cooling-cells = <2>; /* min followed by max */
+			#cooling-cells = <2>; /* */
 			dynamic-power-coefficient = <436>;
 			cpu-idle-states = <&CPU_SLEEP &CLUSTER_SLEEP>;
 		};
@@ -343,7 +343,7 @@
 		status = "disabled";
 	};
 
-	sdmmc: dwmmc@fe320000 { /*SD卡*/
+	sdmmc: dwmmc@fe320000 { /* */
 		compatible = "rockchip,rk3399-dw-mshc",
 			     "rockchip,rk3288-dw-mshc";
 		reg = <0x0 0xfe320000 0x0 0x4000>;
@@ -361,7 +361,7 @@
 		status = "disabled";
 	};
 
-	sdhci: sdhci@fe330000 { /*Secure Digital Host Controller Interface*/
+	sdhci: sdhci@fe330000 { /* */
 		compatible = "rockchip,rk3399-sdhci-5.1", "arasan,sdhci-5.1";
 		reg = <0x0 0xfe330000 0x0 0x10000>;
 		interrupts = <GIC_SPI 11 IRQ_TYPE_LEVEL_HIGH 0>;
@@ -380,7 +380,7 @@
 		status = "disabled";
 	};
 
-	usic: usb@fe340000 { /* USB Serial Interface Controller */
+	usic: usb@fe340000 { /* */
 		compatible = "generic-ehci";
 		reg = <0x0 0xfe340000 0x0 0x30000>;
 		interrupts = <GIC_SPI 33 IRQ_TYPE_LEVEL_HIGH 0>;
@@ -447,7 +447,7 @@
 		status = "disabled";
 	};
 
-	usbdrd3_0: usb@fe800000 {/* Type-C0 USB3.0 控制器DTS配置*/
+	usbdrd3_0: usb@fe800000 {/* */
 		compatible = "rockchip,rk3399-dwc3";
 		#address-cells = <2>;
 		#size-cells = <2>;
@@ -462,13 +462,13 @@
 			compatible = "snps,dwc3";
 			reg = <0x0 0xfe800000 0x0 0x100000>;
 			interrupts = <GIC_SPI 105 IRQ_TYPE_LEVEL_HIGH 0>;
-			dr_mode = "otg"; /* 支持OTG mode */
-			phys = <&u2phy0_otg>, <&tcphy0_usb3>; /* usb3/2 phy属性 */
+			dr_mode = "otg"; /* */
+			phys = <&u2phy0_otg>, <&tcphy0_usb3>; /* */
 			phy-names = "usb2-phy", "usb3-phy";
 			phy_type = "utmi_wide";
 			power-domains = <&power RK3399_PD_USB3>;
 			resets = <&cru SRST_A_USB3_OTG0>;
-			reset-names = "usb3-otg";/* USB0 控制器的 reset */
+			reset-names = "usb3-otg";/* */
 			snps,dis_enblslpm_quirk;
 			snps,dis-u2-freeclk-exists-quirk;
 			snps,dis_u2_susphy_quirk;
@@ -559,11 +559,11 @@
 		ranges;
 		interrupt-controller;
 
-		reg = <0x0 0xfee00000 0 0x10000>, /* GICD */
-		      <0x0 0xfef00000 0 0xc0000>, /* GICR */
-		      <0x0 0xfff00000 0 0x10000>, /* GICC */
-		      <0x0 0xfff10000 0 0x10000>, /* GICH */
-		      <0x0 0xfff20000 0 0x10000>; /* GICV */
+		reg = <0x0 0xfee00000 0 0x10000>, /* */
+		      <0x0 0xfef00000 0 0xc0000>, /* */
+		      <0x0 0xfff00000 0 0x10000>, /* */
+		      <0x0 0xfff10000 0 0x10000>, /* */
+		      <0x0 0xfff20000 0 0x10000>; /* */
 		interrupts = <GIC_PPI 9 IRQ_TYPE_LEVEL_HIGH 0>;
 		its: interrupt-controller@fee20000 {
 			compatible = "arm,gic-v3-its";
@@ -693,7 +693,7 @@
 		reg-shift = <2>;
 		reg-io-width = <4>;
 		pinctrl-names = "default";
-		pinctrl-0 = <&uart0_xfer>;  /* 默认不开启硬件流控 */
+		pinctrl-0 = <&uart0_xfer>;  /* */
 		status = "disabled";
 	};
 
@@ -806,7 +806,7 @@
 		soc_thermal: soc-thermal {
 			polling-delay-passive = <20>;
 			polling-delay = <1000>;
-			sustainable-power = <1000>; /* milliwatts */
+			sustainable-power = <1000>; /* */
 
 			thermal-sensors = <&tsadc 0>;
 
@@ -822,8 +822,8 @@
 					type = "passive";
 				};
 				soc_crit: soc-crit {
-					temperature = <115000>; /* millicelsius */
-					hysteresis = <2000>; /* millicelsius */
+					temperature = <115000>; /* */
+					hysteresis = <2000>; /* */
 					type = "critical";
 				};
 			};
@@ -1019,7 +1019,7 @@
 			#address-cells = <1>;
 			#size-cells = <0>;
 
-			/* These power domains are grouped by VD_CENTER */
+			/* */
 			pd_iep@RK3399_PD_IEP {
 				reg = <RK3399_PD_IEP>;
 				clocks = <&cru ACLK_IEP>,
@@ -1047,14 +1047,14 @@
 					 <&qos_video_m1_w>;
 			};
 
-			/* These power domains are grouped by VD_GPU */
+			/* */
 			pd_gpu@RK3399_PD_GPU {
 				reg = <RK3399_PD_GPU>;
 				clocks = <&cru ACLK_GPU>;
 				pm_qos = <&qos_gpu>;
 			};
 
-			/* These power domains are grouped by VD_LOGIC */
+			/* */
 			pd_edp@RK3399_PD_EDP {
 				reg = <RK3399_PD_EDP>;
 				clocks = <&cru PCLK_EDP_CTRL>;
@@ -1320,7 +1320,7 @@
 		status = "disabled";
 	};
 
-	dmc: dmc { /* dynamic memory Interface */
+	dmc: dmc { /* */
 		compatible = "rockchip,rk3399-dmc";
 		devfreq-events = <&dfi>;
 		interrupts = <GIC_SPI 1 IRQ_TYPE_LEVEL_HIGH 0>;
@@ -1462,7 +1462,7 @@
 		clocks = <&cru PCLK_EFUSE1024NS>;
 		clock-names = "pclk_efuse";
 
-		/* Data cells */
+		/* */
 		specification_serial_number: specification-serial-number@6 {
 			reg = <0x06 0x1>;
 			bits = <0 5>;
@@ -1909,7 +1909,7 @@
 		reset-names = "axi", "ahb", "dclk";
 		status = "disabled";
 
-		vopb_out: port {/* VOP as out function */
+		vopb_out: port {/* */
 			#address-cells = <1>;
 			#size-cells = <0>;
 
@@ -2074,7 +2074,7 @@
 		};
 	};
 
-	dsi: dsi@ff960000 {/* MIPI tx0 */
+	dsi: dsi@ff960000 {/* */
 		compatible = "rockchip,rk3399-mipi-dsi";
 		reg = <0x0 0xff960000 0x0 0x8000>;
 		interrupts = <GIC_SPI 45 IRQ_TYPE_LEVEL_HIGH 0>;
@@ -2107,7 +2107,7 @@
 		};
 	};
 
-	dsi1: dsi@ff968000 {/* mipi txrx */
+	dsi1: dsi@ff968000 {/* */
 		compatible = "rockchip,rk3399-mipi-dsi";
 		reg = <0x0 0xff968000 0x0 0x8000>;
 		interrupts = <GIC_SPI 46 IRQ_TYPE_LEVEL_HIGH 0>;
@@ -2212,7 +2212,7 @@
 
 		clocks = <&cru ACLK_GPU>;
 		clock-names = "clk_mali";
-		#cooling-cells = <2>; /* min followed by max */
+		#cooling-cells = <2>; /* */
 		power-domains = <&power RK3399_PD_GPU>;
 		power-off-delay-ms = <200>;
 		upthreshold = <40>;
@@ -2302,7 +2302,7 @@
 		compatible = "rockchip,system-monitor";
 
 		rockchip,thermal-zone = "soc-thermal";
-		rockchip,polling-delay = <200>; /* milliseconds */
+		rockchip,polling-delay = <200>; /* */
 	};
 
 	pinctrl: pinctrl {
@@ -2489,59 +2489,59 @@
 		gmac {
 			rgmii_pins: rgmii-pins {
 				rockchip,pins =
-					/* mac_txclk */
+					/* */
 					<3 RK_PC1 1 &pcfg_pull_none_13ma>,
-					/* mac_rxclk */
+					/* */
 					<3 RK_PB6 1 &pcfg_pull_none>,
-					/* mac_mdio */
+					/* */
 					<3 RK_PB5 1 &pcfg_pull_none>,
-					/* mac_txen */
+					/* */
 					<3 RK_PB4 1 &pcfg_pull_none_13ma>,
-					/* mac_clk */
+					/* */
 					<3 RK_PB3 1 &pcfg_pull_none>,
-					/* mac_rxdv */
+					/* */
 					<3 RK_PB1 1 &pcfg_pull_none>,
-					/* mac_mdc */
+					/* */
 					<3 RK_PB0 1 &pcfg_pull_none>,
-					/* mac_rxd1 */
+					/* */
 					<3 RK_PA7 1 &pcfg_pull_none>,
-					/* mac_rxd0 */
+					/* */
 					<3 RK_PA6 1 &pcfg_pull_none>,
-					/* mac_txd1 */
+					/* */
 					<3 RK_PA5 1 &pcfg_pull_none_13ma>,
-					/* mac_txd0 */
+					/* */
 					<3 RK_PA4 1 &pcfg_pull_none_13ma>,
-					/* mac_rxd3 */
+					/* */
 					<3 RK_PA3 1 &pcfg_pull_none>,
-					/* mac_rxd2 */
+					/* */
 					<3 RK_PA2 1 &pcfg_pull_none>,
-					/* mac_txd3 */
+					/* */
 					<3 RK_PA1 1 &pcfg_pull_none_13ma>,
-					/* mac_txd2 */
+					/* */
 					<3 RK_PA0 1 &pcfg_pull_none_13ma>;
 			};
 
 			rmii_pins: rmii-pins {
 				rockchip,pins =
-					/* mac_mdio */
+					/* */
 					<3 RK_PB5 1 &pcfg_pull_none>,
-					/* mac_txen */
+					/* */
 					<3 RK_PB4 1 &pcfg_pull_none_13ma>,
-					/* mac_clk */
+					/* */
 					<3 RK_PB3 1 &pcfg_pull_none>,
-					/* mac_rxer */
+					/* */
 					<3 RK_PB2 1 &pcfg_pull_none>,
-					/* mac_rxdv */
+					/* */
 					<3 RK_PB1 1 &pcfg_pull_none>,
-					/* mac_mdc */
+					/* */
 					<3 RK_PB0 1 &pcfg_pull_none>,
-					/* mac_rxd1 */
+					/* */
 					<3 RK_PA7 1 &pcfg_pull_none>,
-					/* mac_rxd0 */
+					/* */
 					<3 RK_PA6 1 &pcfg_pull_none>,
-					/* mac_txd1 */
+					/* */
 					<3 RK_PA5 1 &pcfg_pull_none_13ma>,
-					/* mac_txd0 */
+					/* */
 					<3 RK_PA4 1 &pcfg_pull_none_13ma>;
 			};
 		};
@@ -3086,16 +3086,16 @@
 		pcie {
 			pcie_clkreqn: pci-clkreqn {
 				rockchip,pins =
-					<2 26 2 &pcfg_pull_none>;    /*GPIO2_D2*/
+					<2 26 2 &pcfg_pull_none>;    /* */
 			};
 			pcie_clkreqn_cpm: pci-clkreqn-cpm {
 				rockchip,pins =
-					<2 RK_PD2 RK_FUNC_GPIO &pcfg_pull_none>;  /*GPIO2_D2*/
+					<2 RK_PD2 RK_FUNC_GPIO &pcfg_pull_none>;  /* */
 			};
 
 			pcie_clkreqnb_cpm: pci-clkreqnb-cpm {
 				rockchip,pins =
-					<4 RK_PD0 RK_FUNC_GPIO &pcfg_pull_none>;  /*GPIO4_D0*/
+					<4 RK_PD0 RK_FUNC_GPIO &pcfg_pull_none>;  /* */
 			};
 		};
 
