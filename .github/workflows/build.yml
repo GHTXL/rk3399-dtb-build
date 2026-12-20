@@ -13,8 +13,15 @@ jobs:
       - run: git clone --depth 1 -b develop-4.4 https://github.com/rockchip-linux/kernel.git kernel
       - run: cp DIY_RK3399_1920_1080.dts kernel/arch/arm64/boot/dts/rockchip/
       - run: cd kernel/arch/arm64/boot/dts/rockchip && cpp -nostdinc -I ../../../../../include -I . -undef -x assembler-with-cpp DIY_RK3399_1920_1080.dts > /tmp/out.dts 2>/dev/null
-      - run: dtc -I dts -O dtb -o kernel/arch/arm64/boot/dts/rockchip/DIY_RK3399_1920_1080-4.4.dtb /tmp/out.dts 2>&1 || true
-      - run: echo "=== DTB check ===" && ls -lh kernel/arch/arm64/boot/dts/rockchip/DIY_RK3399_1920_1080-4.4.dtb 2>&1
+      - run: dtc -I dts -O dtb -o kernel/arch/arm64/boot/dts/rockchip/DIY_RK3399_1920_1080-4.4.dtb /tmp/out.dts 2>/tmp/dtc_err.log; echo "dtc exit: $?"
+      - run: cat /tmp/dtc_err.log
+      - run: ls -lh kernel/arch/arm64/boot/dts/rockchip/DIY_RK3399_1920_1080-4.4.dtb 2>&1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dtc-error
+          path: /tmp/dtc_err.log
+          if-no-files-found: warn
       - uses: actions/upload-artifact@v4
         if: success()
         with:
