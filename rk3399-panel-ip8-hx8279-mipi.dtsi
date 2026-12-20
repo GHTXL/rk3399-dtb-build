@@ -1,0 +1,284 @@
+/*
+ * Copyright (c) 2017 Fuzhou Rockchip Electronics Co., Ltd
+ *
+ * This file is dual-licensed: you can use it either under the terms
+ * of the GPL or the X11 license, at your option. Note that this dual
+ * licensing only applies to this file, and not this project as a
+ * whole.
+ *
+ *  a) This file is free software; you can redistribute it and/or
+ *     modify it under the terms of the GNU General Public License as
+ *     published by the Free Software Foundation; either version 2 of the
+ *     License, or (at your option) any later version.
+ *
+ *     This file is distributed in the hope that it will be useful,
+ *     but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *     GNU General Public License for more details.
+ *
+ * Or, alternatively,
+ *
+ *  b) Permission is hereby granted, free of charge, to any person
+ *     obtaining a copy of this software and associated documentation
+ *     files (the "Software"), to deal in the Software without
+ *     restriction, including without limitation the rights to use,
+ *     copy, modify, merge, publish, distribute, sublicense, and/or
+ *     sell copies of the Software, and to permit persons to whom the
+ *     Software is furnished to do so, subject to the following
+ *     conditions:
+ *
+ *     The above copyright notice and this permission notice shall be
+ *     included in all copies or substantial portions of the Software.
+ *
+ *     THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+ *     EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+ *     OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+ *     NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+ *     HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ *     WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+ *     FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+ *     OTHER DEALINGS IN THE SOFTWARE.
+ */
+ 
+&dsi {
+	status = "okay";
+	rockchip,lane-rate=<924>;
+
+	panel: panel@0 {
+			compatible = "simple-panel-dsi";
+			reg = <0>;
+			backlight = <&backlight>;
+			reset-gpios = <&gpio1 RK_PA0 GPIO_ACTIVE_LOW>;	// GPIO1_A0
+			enable-gpios = <&gpio1 RK_PB5 GPIO_ACTIVE_HIGH>; // lcd_en bl
+			pwr-gpios  = <&gpio1 RK_PA3 GPIO_ACTIVE_LOW>; // lcd vdd
+			pinctrl-names = "default";
+			pinctrl-0 = <&lcd_panel_reset &lcd_panel_enable &lcd_panel_vdd>;
+
+			dsi,flags = <(MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_BURST | MIPI_DSI_MODE_EOT_PACKET | MIPI_DSI_MODE_VIDEO_HBP | MIPI_DSI_MODE_LPM)>;
+			dsi,format = <MIPI_DSI_FMT_RGB888>;
+			dsi,lanes = <4>;
+			reset-delay-ms = <20>;
+			init-delay-ms = <20>;
+			enable-delay-ms = <120>;
+			prepare-delay-ms = <120>;
+
+			panel-init-sequence = [
+				//23 00 02 b0 00
+				//23 00 02 b2 48
+
+				/*** BIST test mode start ***/
+				//23 00 02 b0 00
+				//23 00 02 b2 49
+				/*** BIST test mode end ***/
+
+				//23 00 02 b9 f2
+				//23 00 02 bd 7d
+				//23 00 02 c2 0f
+				//23 00 02 c3 01
+				//23 00 02 c4 10
+				//23 00 02 c5 03
+				//23 00 02 b0 02
+				//23 00 02 c0 00
+				//23 00 02 c1 07
+				//23 00 02 c2 09
+				//23 00 02 c3 22
+				//23 00 02 c4 2c
+				//23 00 02 c5 30
+				//23 00 02 c6 32
+				//23 00 02 c7 33
+				//23 00 02 c8 2f
+				//23 00 02 c9 2a
+				//23 00 02 ca 26
+				//23 00 02 cb 24
+				//23 00 02 cc 22
+				//23 00 02 cd 20
+				//23 00 02 ce 1f
+				//23 00 02 cf 1c
+				//23 00 02 d0 01
+				//23 00 02 d2 03
+				//23 00 02 d3 01
+				//23 00 02 d4 03
+				//23 00 02 d5 1d
+				//23 00 02 d6 22
+				//23 00 02 d7 26
+				//23 00 02 d8 28
+				//23 00 02 d9 29
+				//23 00 02 da 26
+				//23 00 02 db 21
+				//23 00 02 dc 1e
+				//23 00 02 dd 1c
+				//23 00 02 de 1a
+				//23 00 02 df 1c
+				//23 00 02 e0 1c
+				//23 00 02 e1 19
+				//23 00 02 e2 07
+				//23 00 02 b0 01
+				//23 00 02 c0 00
+				//23 00 02 c1 00
+				//23 00 02 c2 00
+				//23 00 02 c3 00
+				//23 00 02 c4 05
+				//23 00 02 c5 05
+				//23 00 02 c6 07
+				//23 00 02 c7 07
+				//23 00 02 c8 09
+				//23 00 02 c9 09
+				//23 00 02 ca 0b
+				//23 00 02 cb 0b
+				//23 00 02 cc 11
+				//23 00 02 cd 12
+				//23 00 02 ce 24
+				//23 00 02 cf 24
+				//23 00 02 d0 24
+				//23 00 02 d1 24
+				//23 00 02 d2 01
+				//23 00 02 d3 00
+				//23 00 02 d4 00
+				//23 00 02 d5 00
+				//23 00 02 d6 00
+				//23 00 02 d7 00
+				//23 00 02 d8 06
+				//23 00 02 d9 06
+				//23 00 02 da 08
+				//23 00 02 db 08
+				//23 00 02 dc 0a
+				//23 00 02 dd 0a
+				//23 00 02 de 0c
+				//23 00 02 df 0c
+				//23 00 02 e0 11
+				//23 00 02 e1 12
+				//23 00 02 e2 24
+				//23 00 02 e3 24
+				//23 00 02 e4 24
+				//23 00 02 e5 24
+				//23 00 02 e6 02
+				//23 00 02 e7 00
+				//23 00 02 b0 06
+				//23 00 02 c0 a5
+				//23 00 02 d5 88
+				//23 00 02 b8 a5
+				//23 00 02 b4 6f
+				//23 00 02 b0 05 // 加这两句
+				//23 00 02 c2 51 // 加这两句
+				//23 00 02 b0 03
+				//23 00 02 be 01
+				//23 00 02 c2 2d
+				//23 00 02 c3 00
+				//23 00 02 c4 2d
+				//23 00 02 c5 00
+				//23 00 02 c8 03
+				//23 00 02 c9 01
+				//23 00 02 ca 00
+				//23 00 02 cc 22
+				//23 00 02 cd 01
+				//23 00 02 dd 2d
+				//23 00 02 de 00
+				//23 00 02 e6 2d
+				//23 00 02 e7 00
+
+				// fixed ATOPS上半部分屏花屏问题。
+				// ATOPS出厂默认已下载程序，主控不需要再下载，所以屏蔽
+				// 由于2颗IC两边的阻抗不同，修改HX8279 SLAVE芯片的CLK、DATA的电阻阻值为153欧
+				//
+				//TR_ADJ[2:0] TR (ohm)
+				//000 	255
+				//001 	192
+				//010 	153
+				//011 	128
+				//100 	118
+				//101 	102
+				//110 	90
+				//111 	81
+
+				23 00 02 b0 05 // 加这两句
+				23 00 02 d9 03 // TRC_VAL(S) Terminal resistor of CLK lane value adjustment
+				23 00 02 db 53 // TRD_VAL(S) Terminal resistor of data lane value adjustment
+
+				23 00 02 c0 05
+				23 00 02 c2 5d
+
+
+				23 78 02 11 00
+				23 78 02 29 00
+				//23 78 02 b2 41
+			];
+
+			panel-exit-sequence = [
+						05 dc 01 28
+						05 78 01 10
+			];
+
+
+
+			disp_timings: display-timings {
+
+				native-mode = <&timing0>;
+
+				// FCLK->140MHz, Frame->58fps, MIPI Clk Rate->940Mbps
+				timing0: timing0 {
+							//dclk = (h_active + hfp + hbp + h_sync) * (v_active + vfp + vbp + v_sync) * fps
+							//dclk = (1200+4+30+10)*(1920+2+10+20)*58=140840704	//按 58 帧刷新需要的 dclk 是140840704
+
+							//Data line rate = 140840704 *3 * 8 / 4 /0.9 = 938,938,026 Mbps
+							//MIPI接口上传输的频率938,938,026 Mbps
+							//其中:
+							// X3(RGB):是每一个 pixel有 RGB3个分量;
+							// x8(bpc):是每一个分量的位深是 8bit;
+							// /4(lane):是这么多数据量在 4 lane 上传输，/4 是计算每 lane 的数据量;
+							// /0.9:是考虑 mipi 时序的传输效率;
+
+
+							clock-frequency = <140000000>;
+
+							vactive = <1920>;
+							hsync-len = <10>;
+							hback-porch = <25>;
+							hfront-porch = <20>;
+
+							hactive = <1200>;
+							vsync-len = <10>;
+							vback-porch = <10>;
+							vfront-porch = <20>;
+
+							hsync-active = <0>;
+							vsync-active = <0>;
+							de-active = <0>;
+							pixelclk-active = <0>;
+				};
+
+            };
+
+			ports {
+				#address-cells = <1>;
+				#size-cells = <0>;
+
+				port@0 {
+					reg = <0>;
+					panel_in_dsi: endpoint {
+						remote-endpoint = <&dsi_out_panel>;
+					};
+				};
+			};
+	};
+
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@1 {
+			reg = <1>;
+			dsi_out_panel: endpoint {
+				remote-endpoint = <&panel_in_dsi>;
+			};
+		};
+	};
+};
+
+
+&dsi_in_vopb {
+	status = "okay";
+};
+
+&dsi_in_vopl {
+	status = "disabled";
+};

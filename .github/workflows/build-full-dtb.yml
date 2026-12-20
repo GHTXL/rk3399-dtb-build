@@ -1,0 +1,26 @@
+name: Build Full DTB
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update
+      - run: sudo apt-get install -y device-tree-compiler gcc cpp
+      - run: git clone --depth 1 -b develop-4.4 https://github.com/rockchip-linux/kernel.git kernel
+      - run: cp *.dts *.dtsi kernel/arch/arm64/boot/dts/rockchip/
+      - run: cpp -nostdinc -I kernel/include -I kernel/arch/arm64/boot/dts/rockchip -undef -x assembler-with-cpp kernel/arch/arm64/boot/dts/rockchip/rk3399-elan-itp-linux.dts > /tmp/out.dts 2>/tmp/cpp_err.txt
+      - run: |
+          set +e
+          DTC_OUTPUT=$(dtc -I dts -O dtb -o /tmp/out.dtb /tmp/out.dts 2>&1)
+          echo "::notice title=DTC Error::$DTC_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: dtb-full
+          path: /tmp/out.dtb
+          if-no-files-found: warn
