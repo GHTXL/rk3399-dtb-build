@@ -77,9 +77,14 @@
 		pinctrl-0 = <&uart2c_xfer>;
 	};
 
+<<<<<<< HEAD
 	/* ================= 电源树：12V(DC 口 或 PoE) -> 12V BUCK -> DCIN5V ================= */
 
 	/* 实板 J6 = 12V DC 输入，PoE 变压器同样灌到 12V 节点 */
+=======
+	/* ================= 电源树：DC 12V -> 5V -> 3.3V ================= */
+
+>>>>>>> a2f1878ef7319488a9aa637d47086ea9567c7b12
 	dc_12v: dc-12v {
 		compatible = "regulator-fixed";
 		regulator-name = "dc_12v";
@@ -254,6 +259,7 @@
 	panel: panel {
 		compatible = "simple-panel";
 		backlight = <&backlight>;
+<<<<<<< HEAD
 		power-supply = <&vcc_lcd>;			/* VCC_LCD，PW_LCD_EN 控制 */
 		enable-gpios = <&gpio1 13 GPIO_ACTIVE_HIGH>;	/* GPIO1_B5 -> LCD_EN_H */
 		/*
@@ -261,6 +267,9 @@
 		 * 若 VCC_LCD / EN 都正常仍黑屏，按 IP8 版 dts 补回：
 		 *   reset-gpios = <&gpio1 RK_PA0 GPIO_ACTIVE_LOW>;
 		 */
+=======
+		enable-gpios = <&gpio1 13 GPIO_ACTIVE_HIGH>;	/* GPIO1_B5，屏使能 */
+>>>>>>> a2f1878ef7319488a9aa637d47086ea9567c7b12
 		prepare-delay-ms = <20>;
 		enable-delay-ms = <20>;
 		bpc = <8>;
@@ -353,7 +362,11 @@
 
 	/* ================= 音频 ================= */
 
+<<<<<<< HEAD
 	/* AK7755：I2S0 + I2C1@0x19，喇叭通路（输出经 SGM4863 PA 推扬声器） */
+=======
+	/* AK7755：I2S0 + I2C1@0x19，板上默认生效的那一颗 */
+>>>>>>> a2f1878ef7319488a9aa637d47086ea9567c7b12
 	ak7755_sound: ak7755-sound {
 		compatible = "simple-audio-card";
 		simple-audio-card,format = "i2s";
@@ -370,6 +383,7 @@
 	};
 
 	/*
+<<<<<<< HEAD
 	 * CX20921：核心板上确实贴了（见原理图 M05），负责 MIC 采集与回声消除，
 	 * 它的 I2S RX 还要接 AK7755 的输出做 "Feedback for Echo"。
 	 *
@@ -379,6 +393,14 @@
 	 * 再决定是否把两张 card 合成一张（驱动侧改动，改 status 解决不了）。
 	 */
 	cx2092x_sound: cx2092x-sound {
+=======
+	 * CX20921：同样挂在 I2S0 上。
+	 * 一颗 I2S0 只能被一张 simple-audio-card 占用，两张同时 okay 会有一张 probe 失败。
+	 * 若你的板贴的是 CX20921，把本节点与下面 cx2092x_codec 的 status 对调即可。
+	 */
+	cx2092x_sound: cx2092x-sound {
+		status = "disabled";
+>>>>>>> a2f1878ef7319488a9aa637d47086ea9567c7b12
 		compatible = "simple-audio-card";
 		simple-audio-card,format = "i2s";
 		simple-audio-card,name = "rockchip,cx2092x-codec";
@@ -693,7 +715,11 @@
 			};
 
 			/* 网口 PHY 3.3V，PHY 断电靠 reset-gpio 时序 */
+<<<<<<< HEAD
 			vcc3v3_s3: SWITCH_REG1 {
+=======
+			vcc3v3_s3: vcc_lan: SWITCH_REG1 {
+>>>>>>> a2f1878ef7319488a9aa637d47086ea9567c7b12
 				regulator-name = "vcc3v3_s3";
 				regulator-always-on;
 				regulator-boot-on;
@@ -803,15 +829,24 @@
 		rotate_degree = <0>;	/* 0 90 180 270 */
 	};
 
+<<<<<<< HEAD
 	/* 语音 DSP CX20921：I2S0 + I2C1@0x41，复位走 RST_CX20921 网络 */
 	cx2092x: cx2092x@41 {
+=======
+	/* 语音 DSP CX20921（与 AK7755 共用 I2S0，默认不启用） */
+	cx2092x: cx2092x@41 {
+		status = "disabled";
+>>>>>>> a2f1878ef7319488a9aa637d47086ea9567c7b12
 		#sound-dai-cells = <1>;
 		compatible = "cnxt,cx20921";
 		reg = <0x41>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&cx20921_rst_l>;
+<<<<<<< HEAD
 		/* 引脚沿用 IP8 版 pinctrl（GPIO1_C7），复位低有效 */
 		reset-gpios = <&gpio1 RK_PC7 GPIO_ACTIVE_LOW>;
+=======
+>>>>>>> a2f1878ef7319488a9aa637d47086ea9567c7b12
 	};
 
 	/* AK7755 codec/DSP：MCLK 12.288MHz 来自 I2S 8ch out */
@@ -1106,7 +1141,10 @@
 /* ================= 网络 ================= */
 
 /* 板载 RMII PHY，50MHz 由 MAC 输出（clock_in_out=output） */
+<<<<<<< HEAD
 /* 板载 PHY = RTL8201F（U9），RMII，25MHz 晶振，LAN_VCC 常开 */
+=======
+>>>>>>> a2f1878ef7319488a9aa637d47086ea9567c7b12
 &gmac {
 	phy-supply = <&vcc_lan>;
 	phy-mode = "rmii";
@@ -1154,6 +1192,7 @@
 
 /* ================= PCIe ================= */
 
+<<<<<<< HEAD
 /*
  * 核心板的模块引脚表里没有 PCIe（Block Diagram 只有 UART/PWM/DSI/HDMI/eDP/
  * CSI/DVP/SPI/SDIO/SDIO-WIFI/I2C/ADC/IR/GPIO/GMAC），主板原理图也没有 PCIe 页。
@@ -1166,6 +1205,18 @@
 
 &pcie0 {
 	status = "disabled";
+=======
+&pcie_phy {
+	status = "okay";
+};
+
+&pcie0 {
+	ep-gpios = <&gpio2 4 GPIO_ACTIVE_HIGH>;		/* GPIO2_A4 */
+	num-lanes = <4>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&pcie_clkreqn_cpm>;
+	status = "okay";
+>>>>>>> a2f1878ef7319488a9aa637d47086ea9567c7b12
 };
 
 /* ================= USB ================= */

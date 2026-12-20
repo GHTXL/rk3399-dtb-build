@@ -20,11 +20,11 @@ jobs:
 
       - name: Clone kernel source (4.4 branch for Linux DTS)
         run: |
-          git clone --depth 1 -b release https://github.com/rockchip-linux/kernel.git kernel-4.4
+          git clone --depth 1 -b develop-4.4 https://github.com/rockchip-linux/kernel.git kernel-4.4
 
       - name: Copy user DTS (Linux 4.4)
         run: |
-          cp "DIY_RK3399_1920_1080 4.4_Doubao.dts" kernel-4.4/arch/arm64/boot/dts/rockchip/DIY_RK3399_1920_1080.dts
+          cp DIY_RK3399_1920_1080.dts kernel-4.4/arch/arm64/boot/dts/rockchip/DIY_RK3399_1920_1080.dts
           cd kernel-4.4
           echo 'dtb-$(CONFIG_ARCH_ROCKCHIP) += DIY_RK3399_1920_1080.dtb' >> arch/arm64/boot/dts/rockchip/Makefile
 
@@ -41,67 +41,15 @@ jobs:
           # Verify DTB is valid
           fdtdump arch/arm64/boot/dts/rockchip/DIY_RK3399_1920_1080.dtb | head -20
           # Check for key nodes
+          echo "=== gc5035 nodes ==="
           fdtdump arch/arm64/boot/dts/rockchip/DIY_RK3399_1920_1080.dtb | grep -c "gc5035"
-          echo "gc5035 nodes found above"
+          echo "=== eDP nodes ==="
+          fdtdump arch/arm64/boot/dts/rockchip/DIY_RK3399_1920_1080.dtb | grep -c "edp"
+          echo "=== GT9110 touch nodes ==="
+          fdtdump arch/arm64/boot/dts/rockchip/DIY_RK3399_1920_1080.dtb | grep -c "gt9110"
 
       - name: Upload DTB
         uses: actions/upload-artifact@v4
         with:
           name: dtb-linux-4.4
           path: kernel-4.4/arch/arm64/boot/dts/rockchip/DIY_RK3399_1920_1080.dtb
-
-  patch-android13:
-    needs: build-dts
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Download DTB
-        uses: actions/download-artifact@v4
-        with:
-          name: dtb-linux-4.4
-          path: dtb
-
-      - name: Install tools
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y abootimg
-
-      - name: Patch Android 13 boot.img
-        run: |
-          # Unpack boot.img
-          mkdir -p boot13
-          cd boot13
-          abootimg -x ../android13_boot.img 2>&1 || {
-            echo "abootimg failed, trying manual unpack..."
-            # Manual unpack if abootimg fails
-            python3 ../unpack_bootimg.py ../android13_boot.img
-          }
-
-          # List extracted files
-          ls -la
-
-          # Replace dtb if present
-          if [ -f dtb.img ]; then
-            cp ../../dtb/DIY_RK3399_1920_1080.dtb ./dtb.img
-            echo "DTB replaced"
-          else
-            echo "No dtb.img found, appending dtb to boot.img"
-            # Append dtb to end of boot.img
-            cat ../android13_boot.img ../../dtb/DIY_RK3399_1920_1080.dtb > ../android13_boot_patched.img
-          fi
-
-          # Repack
-          if [ -f bootimg.cfg ]; then
-            abootimg -o ../android13_boot_patched.img
-          fi
-
-          ls -lh ../android13_boot_patched.img 2>/dev/null || echo "Patched image not created"
-
-      - name: Upload patched boot
-        uses: actions/upload-artifact@v4
-        with:
-          name: android13-boot-patched
-          path: android13_boot_patched.img
-          if-no-files-found: warn
