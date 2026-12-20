@@ -19,7 +19,6 @@ on:
 
 jobs:
   build-dtb-4.4:
-    if: ${{ github.event.inputs.kernel_version == 'all' || github.event.inputs.kernel_version == '4.4' || github.event.inputs.kernel_version == '' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -42,7 +41,6 @@ jobs:
           if-no-files-found: warn
 
   build-dtb-4.19:
-    if: ${{ github.event.inputs.kernel_version == 'all' || github.event.inputs.kernel_version == '4.19' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -65,7 +63,6 @@ jobs:
           if-no-files-found: warn
 
   build-dtb-5.10:
-    if: ${{ github.event.inputs.kernel_version == 'all' || github.event.inputs.kernel_version == '5.10' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -88,7 +85,6 @@ jobs:
           if-no-files-found: warn
 
   build-dtb-6.1:
-    if: ${{ github.event.inputs.kernel_version == 'all' || github.event.inputs.kernel_version == '6.1' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
