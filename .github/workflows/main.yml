@@ -1,0 +1,20 @@
+name: Compile DTB
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  kernel-4.4:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y device-tree-compiler gcc cpp
+      - run: git clone --depth 1 -b develop-4.4 https://github.com/rockchip-linux/kernel.git kernel
+      - run: cp DIY_RK3399_1920_1080.dts kernel/arch/arm64/boot/dts/rockchip/
+      - run: cd kernel/arch/arm64/boot/dts/rockchip && cpp -nostdinc -I ../../../../../include -I . -undef -x assembler-with-cpp DIY_RK3399_1920_1080.dts > /tmp/out.dts 2>/dev/null && dtc -I dts -O dtb -o DIY_RK3399_1920_1080-4.4.dtb /tmp/out.dts && ls -lh DIY_RK3399_1920_1080-4.4.dtb
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: dtb-4.4
+          path: kernel/arch/arm64/boot/dts/rockchip/DIY_RK3399_1920_1080-4.4.dtb
