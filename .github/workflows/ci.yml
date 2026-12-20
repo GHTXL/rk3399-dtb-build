@@ -14,7 +14,6 @@ jobs:
       - run: cp DIY_RK3399_1920_1080.dts kernel/arch/arm64/boot/dts/rockchip/
       - run: cd kernel/arch/arm64/boot/dts/rockchip && cpp -nostdinc -I ../../../../../include -I . -undef -x assembler-with-cpp DIY_RK3399_1920_1080.dts > /tmp/out.dts 2>/dev/null
       - run: dtc -I dts -O dtb -o kernel/arch/arm64/boot/dts/rockchip/DIY_RK3399_1920_1080-4.4.dtb /tmp/out.dts 2>&1
-        continue-on-error: true
       - run: ls -lh kernel/arch/arm64/boot/dts/rockchip/DIY_RK3399_1920_1080-4.4.dtb 2>&1
       - uses: actions/upload-artifact@v4
         if: success()
