@@ -1,0 +1,11 @@
+{
+  "file": "resource.img",
+  "size": 366592,
+  "size_h": "0.3MB",
+  "android_magic": [],
+  "rkf_magic": [],
+  "dtb_magic": [],
+  "ext4_magic": [],
+  "squashfs_magic": [],
+  "errors": []
+}

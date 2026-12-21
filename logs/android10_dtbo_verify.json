@@ -1,0 +1,11 @@
+{
+  "file": "dtbo.img",
+  "size": 623,
+  "size_h": "0.0MB",
+  "android_magic": [],
+  "rkf_magic": [],
+  "dtb_magic": [],
+  "ext4_magic": [],
+  "squashfs_magic": [],
+  "errors": []
+}

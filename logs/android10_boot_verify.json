@@ -1,0 +1,19 @@
+{
+  "file": "boot.img",
+  "size": 30175232,
+  "size_h": "28.8MB",
+  "android_magic": [
+    {
+      "offset": 0,
+      "offset_mb": 0.0,
+      "kernel_size": 28999688,
+      "ramdisk_size": 268468224,
+      "total_size": 297469960
+    }
+  ],
+  "rkf_magic": [],
+  "dtb_magic": [],
+  "ext4_magic": [],
+  "squashfs_magic": [],
+  "errors": []
+}
