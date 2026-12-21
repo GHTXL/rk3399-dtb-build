@@ -1,0 +1,320 @@
+[
+  {
+    "file": "boot.img",
+    "size": "28.8MB",
+    "type": "boot.img",
+    "system": "Android",
+    "kernel_sz": 28999688,
+    "ramdisk_sz": 268468224,
+    "dtb": [],
+    "has_param": true,
+    "partitions": [
+      {
+        "name": "CMDLINE: console=ttyFIQ0 androidboot.baseband=N/A androidboot.selinux=permissive androidboot.hardware=rk30board androidboot.console=ttyFIQ0 init=/init mtdparts=rk29xxnand:0x00002000@0x00002000(uboot)",
+        "start": 16384,
+        "size": 8192,
+        "size_mb": 0.0
+      }
+    ],
+    "has_uboot": true,
+    "has_trust": true,
+    "has_misc": true,
+    "rootfs": "unknown",
+    "kernel": "4.4",
+    "gpt_match": "一致",
+    "adapt": "只替换dtb",
+    "risk": "低"
+  },
+  {
+    "file": "parameter.txt",
+    "size": "0.0MB",
+    "type": "未知",
+    "dtb": [],
+    "has_param": true,
+    "partitions": [
+      {
+        "name": "CMDLINE: console=ttyFIQ0 androidboot.baseband=N/A androidboot.selinux=permissive androidboot.hardware=rk30board androidboot.console=ttyFIQ0 init=/init mtdparts=rk29xxnand:0x00002000@0x00002000(uboot)",
+        "start": 16384,
+        "size": 8192,
+        "size_mb": 0.0
+      }
+    ],
+    "has_uboot": true,
+    "has_trust": true,
+    "has_misc": true,
+    "rootfs": "unknown",
+    "system": "Android",
+    "kernel": "4.4",
+    "gpt_match": "一致",
+    "adapt": "只替换dtb",
+    "risk": "低"
+  },
+  {
+    "file": "update-rp-rk3399-android13-edp-13.3-1920-1080-20231219-202631.img",
+    "size": "1.82GB",
+    "type": "update.img(RKF)",
+    "system": "Android",
+    "dtb": [],
+    "has_param": true,
+    "partitions": [
+      {
+        "name": "CMDLINE: console=ttyFIQ0 androidboot.baseband=N/A androidboot.selinux=permissive androidboot.hardware=rk30board androidboot.console=ttyFIQ0 init=/init mtdparts=rk29xxnand:0x00002000@0x00002000(uboot)",
+        "start": 16384,
+        "size": 8192,
+        "size_mb": 0.0
+      }
+    ],
+    "kernel": "5.10",
+    "gpt_match": "一致",
+    "adapt": "只替换dtb",
+    "risk": "低"
+  },
+  {
+    "file": "rk3399-elan-itp12-20250913.18_update.img",
+    "size": "5.40GB",
+    "type": "update.img(RKF)",
+    "system": "Linux",
+    "dtb": [],
+    "kernel": "4.19",
+    "adapt": "待分析",
+    "risk": "中"
+  },
+  {
+    "file": "rk3399-elan-itp12-trimmed.img",
+    "size": "2.16GB",
+    "type": "update.img(RKF)",
+    "system": "Android",
+    "dtb": [],
+    "adapt": "待分析",
+    "risk": "中"
+  },
+  {
+    "file": "OpenWrt-nanopi-r4s-ext4-kernel6.1.img.gz",
+    "size": "9.6MB",
+    "type": "未知",
+    "dtb": [],
+    "system": "OpenWrt/FriendlyWrt",
+    "kernel": "6.1",
+    "adapt": "整套刷机重写分区表",
+    "risk": "高"
+  },
+  {
+    "file": "FriendlyWrt-R4S-24.10-kernel6.6.img.gz",
+    "size": "193.2MB",
+    "type": "整盘镜像(GPT)",
+    "partitions": [
+      {
+        "name": "uboo�",
+        "start": 8388608,
+        "size": 4194304,
+        "size_mb": 4.0
+      },
+      {
+        "name": "trus�",
+        "start": 12582912,
+        "size": 4194304,
+        "size_mb": 4.0
+      },
+      {
+        "name": "mis�",
+        "start": 16777216,
+        "size": 4194304,
+        "size_mb": 4.0
+      },
+      {
+        "name": "dtb�",
+        "start": 20971520,
+        "size": 4194304,
+        "size_mb": 4.0
+      },
+      {
+        "name": "resourc�",
+        "start": 25165824,
+        "size": 16777216,
+        "size_mb": 16.0
+      },
+      {
+        "name": "kerne�",
+        "start": 41943040,
+        "size": 41943040,
+        "size_mb": 40.0
+      },
+      {
+        "name": "boo�",
+        "start": 83886080,
+        "size": 50331648,
+        "size_mb": 48.0
+      },
+      {
+        "name": "rootf�",
+        "start": 134217728,
+        "size": 1073741824,
+        "size_mb": 1024.0
+      },
+      {
+        "name": "userdat�",
+        "start": 1207959552,
+        "size": 1073741824,
+        "size_mb": 1024.0
+      },
+      {
+        "name": "op�",
+        "start": 2281701376,
+        "size": 718281216,
+        "size_mb": 685.0
+      }
+    ],
+    "dtb": [],
+    "system": "OpenWrt/FriendlyWrt",
+    "kernel": "6.6",
+    "gpt_match": "一致",
+    "adapt": "整套刷机重写分区表",
+    "risk": "高"
+  },
+  {
+    "file": "FriendlyWrt-R4S-25.12-kernel6.6.img.gz",
+    "size": "192.7MB",
+    "type": "整盘镜像(GPT)",
+    "partitions": [
+      {
+        "name": "uboo�",
+        "start": 8388608,
+        "size": 4194304,
+        "size_mb": 4.0
+      },
+      {
+        "name": "trus�",
+        "start": 12582912,
+        "size": 4194304,
+        "size_mb": 4.0
+      },
+      {
+        "name": "mis�",
+        "start": 16777216,
+        "size": 4194304,
+        "size_mb": 4.0
+      },
+      {
+        "name": "dtb�",
+        "start": 20971520,
+        "size": 4194304,
+        "size_mb": 4.0
+      },
+      {
+        "name": "resourc�",
+        "start": 25165824,
+        "size": 16777216,
+        "size_mb": 16.0
+      },
+      {
+        "name": "kerne�",
+        "start": 41943040,
+        "size": 41943040,
+        "size_mb": 40.0
+      },
+      {
+        "name": "boo�",
+        "start": 83886080,
+        "size": 50331648,
+        "size_mb": 48.0
+      },
+      {
+        "name": "rootf�",
+        "start": 134217728,
+        "size": 1342177280,
+        "size_mb": 1280.0
+      },
+      {
+        "name": "userdat�",
+        "start": 1476395008,
+        "size": 1610612736,
+        "size_mb": 1536.0
+      },
+      {
+        "name": "op�",
+        "start": 3087007744,
+        "size": 496975360,
+        "size_mb": 474.0
+      }
+    ],
+    "dtb": [],
+    "system": "OpenWrt/FriendlyWrt",
+    "kernel": "6.6",
+    "gpt_match": "一致",
+    "adapt": "整套刷机重写分区表",
+    "risk": "高"
+  },
+  {
+    "file": "FriendlyWrt-24.10.img",
+    "size": "2.79GB",
+    "type": "整盘镜像(GPT)",
+    "partitions": [
+      {
+        "name": "uboo�",
+        "start": 8388608,
+        "size": 4194304,
+        "size_mb": 4.0
+      },
+      {
+        "name": "trus�",
+        "start": 12582912,
+        "size": 4194304,
+        "size_mb": 4.0
+      },
+      {
+        "name": "mis�",
+        "start": 16777216,
+        "size": 4194304,
+        "size_mb": 4.0
+      },
+      {
+        "name": "dtb�",
+        "start": 20971520,
+        "size": 4194304,
+        "size_mb": 4.0
+      },
+      {
+        "name": "resourc�",
+        "start": 25165824,
+        "size": 16777216,
+        "size_mb": 16.0
+      },
+      {
+        "name": "kerne�",
+        "start": 41943040,
+        "size": 41943040,
+        "size_mb": 40.0
+      },
+      {
+        "name": "boo�",
+        "start": 83886080,
+        "size": 50331648,
+        "size_mb": 48.0
+      },
+      {
+        "name": "rootf�",
+        "start": 134217728,
+        "size": 1073741824,
+        "size_mb": 1024.0
+      },
+      {
+        "name": "userdat�",
+        "start": 1207959552,
+        "size": 1073741824,
+        "size_mb": 1024.0
+      },
+      {
+        "name": "op�",
+        "start": 2281701376,
+        "size": 718281216,
+        "size_mb": 685.0
+      }
+    ],
+    "dtb": [],
+    "system": "OpenWrt/FriendlyWrt",
+    "kernel": "未知",
+    "gpt_match": "一致",
+    "adapt": "整套刷机重写分区表",
+    "risk": "高"
+  }
+]

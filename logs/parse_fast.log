@@ -1,0 +1,85 @@
+{
+  "file": "boot.img",
+  "path": "D:/Myfiles/RK3399/IP12/DTS/DIY_RK3399_1920_1080/Image-rk3399_Android10_Elan/boot.img",
+  "size": 30175232,
+  "size_h": "28.8MB",
+  "type": "boot.img",
+  "system": "Android",
+  "dtb": [],
+  "has_param": true,
+  "partitions": [
+    {
+      "name": "CMDLINE: console=ttyFIQ0 androidboot.baseband=N/A androidboot.selinux=permissive androidboot.hardware=rk30board androidboot.console=ttyFIQ0 init=/init mtdparts=rk29xxnand:0x00002000@0x00002000(uboot)",
+      "start": 16384,
+      "size": 8192,
+      "size_mb": 0.0
+    }
+  ],
+  "boot_fmt": "ANDROID!",
+  "kernel_sz": 28999688,
+  "ramdisk_sz": 268468224,
+  "has_uboot": true,
+  "has_trust": true,
+  "has_misc": true,
+  "has_parameter": true,
+  "rootfs_fmt": "unknown",
+  "kernel": "4.4",
+  "gpt_match": "一致",
+  "adapt": "只替换dtb",
+  "modify": "dtb(在boot.img内)",
+  "risk": "低"
+}
+{
+  "file": "parameter.txt",
+  "path": "D:/Myfiles/RK3399/IP12/DTS/DIY_RK3399_1920_1080/Image-rk3399_Android10_Elan/parameter.txt",
+  "size": 790,
+  "size_h": "0.0MB",
+  "type": "未知",
+  "dtb": [],
+  "has_param": true,
+  "partitions": [
+    {
+      "name": "CMDLINE: console=ttyFIQ0 androidboot.baseband=N/A androidboot.selinux=permissive androidboot.hardware=rk30board androidboot.console=ttyFIQ0 init=/init mtdparts=rk29xxnand:0x00002000@0x00002000(uboot)",
+      "start": 16384,
+      "size": 8192,
+      "size_mb": 0.0
+    }
+  ],
+  "boot_fmt": "ANDROID!",
+  "kernel_sz": 28999688,
+  "ramdisk_sz": 268468224,
+  "has_uboot": true,
+  "has_trust": true,
+  "has_misc": true,
+  "has_parameter": true,
+  "rootfs_fmt": "unknown",
+  "system": "Android",
+  "kernel": "4.4",
+  "gpt_match": "一致",
+  "adapt": "只替换dtb",
+  "modify": "dtb(在boot.img内)",
+  "risk": "低"
+}
+{
+  "file": "update-rp-rk3399-android13-edp-13.3-1920-1080-20231219-202631.img",
+  "path": "D:/Myfiles/RK3399/IP12/DTS/DIY_RK3399_1920_1080/update-rp-rk3399-android13-edp-13.3-1920-1080-20231219-202631.img",
+  "size": 1957339608,
+  "size_h": "1.82GB",
+  "type": "update.img (RKF)",
+  "system": "Android",
+  "dtb": [],
+  "has_param": true,
+  "partitions": [
+    {
+      "name": "CMDLINE: console=ttyFIQ0 androidboot.baseband=N/A androidboot.selinux=permissive androidboot.hardware=rk30board androidboot.console=ttyFIQ0 init=/init mtdparts=rk29xxnand:0x00002000@0x00002000(uboot)",
+      "start": 16384,
+      "size": 8192,
+      "size_mb": 0.0
+    }
+  ],
+  "kernel": "5.10",
+  "gpt_match": "一致",
+  "adapt": "只替换dtb",
+  "modify": "dtb(在boot.img内)",
+  "risk": "低"
+}
